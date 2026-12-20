@@ -1,0 +1,17 @@
+name: baseline
+data_config: configs/data.yaml
+seed: 0
+n_folds: 5            # participant-grouped CV (paper used 20-fold LOSO; see docs/experimental_protocol.md)
+n_val: 3              # validation PARTICIPANTS inside every training partition (paper used window-level 20% split)
+fold_seed: 0
+train_stride: 6       # 6 s between kept training windows (8 s windows => ~25% overlap); same for ALL methods
+val_stride: 6
+test_stride: 2        # evaluate on every 2nd aligned test window (same test windows used by ALL methods)
+backbones: [resnet, dcl]
+# per-backbone optimisation (DeepConvLSTM sits on a loss plateau at the mean prediction on noisy sites at lr=1e-3 / bs=256;
+# it uses the paper's lr 5e-4, bs 128 with a longer budget; found in development - the invalid first DCL runs were discarded)
+hp:
+  resnet: {epochs: 15, patience: 4, lr: 0.001, batch_size: 256}
+  dcl:    {epochs: 25, patience: 10, lr: 0.0005, batch_size: 128}
+out_dir: results/baselines
+dev: false            # dev=true limits participants/epochs for smoke tests ONLY; outputs go to results/dev

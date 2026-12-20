@@ -1,0 +1,19 @@
+# Pre-specified 2026-12-19 BEFORE any final-batch training. Existing configs are not modified.
+seeds_A: [1, 2]        # DeepConvLSTM earring-only (seed 0 = existing results/baselines)
+seeds_B: [0, 1, 2]     # DeepConvLSTM-encoder fusion
+seeds_C: [0, 1, 2]     # ResNet gate_emb without auxiliary quality loss
+# A: exactly configs/baseline.yaml hp.dcl (25 epochs, patience 10, lr 5e-4, bs 128), same folds/strides.
+# B: gate_emb fusion (configs/fusion.yaml variant: embedding gate, embedding fusion, no uncertainty; losses a_site .3, a_q .2;
+#    site_dropout .15; tau 5) with 4 DeepConvLSTM encoders (embedding size 128 = the single-site DCL size, no extra projection).
+#    Optimisation = the MATCHING single-site DCL baseline (hp.dcl), not the ResNet fusion settings, so both DCL arms get the same budget.
+# C: gate_emb exactly as configs/fusion.yaml (15 epochs, patience 4, lr 1e-3, bs 256) with loss.a_q = 0; quality labels and
+#    quality scores are replaced by zeros so they cannot reach the model by any path.
+primary_comparisons:   # seed-averaged per-participant MAE, paired participant bootstrap (10000), 95% CI
+  - [B_dcl_fusion, A_dcl_earring]
+  - [C_gate_emb_noaux, gate_emb]
+secondary_comparisons:
+  - [B_dcl_fusion, resnet_earring]
+  - [B_dcl_fusion, gate_emb]
+  - [gate_emb, A_dcl_earring]
+  - [C_gate_emb_noaux, A_dcl_earring]
+  - [C_gate_emb_noaux, resnet_earring]

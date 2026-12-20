@@ -1,0 +1,53 @@
+{
+ "n_participants": 20,
+ "participants": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7",
+  "P8",
+  "P9",
+  "P10",
+  "P11",
+  "P12",
+  "P13",
+  "P14",
+  "P15",
+  "P16",
+  "P17",
+  "P18",
+  "P19",
+  "P20"
+ ],
+ "per_site_windows": {
+  "Earring": 692577,
+  "Ring": 774046,
+  "Watch": 904541,
+  "Necklace": 904550
+ },
+ "per_site_windows_in_file": {
+  "Earring": 692577,
+  "Ring": 774046,
+  "Watch": 904541,
+  "Necklace": 904550
+ },
+ "per_site_hours_covered": {
+  "Earring": 229.6779825,
+  "Ring": 254.0352577777778,
+  "Watch": 290.24330027777773,
+  "Necklace": 290.0702222222222
+ },
+ "aligned_windows_total": 380055,
+ "aligned_hours": 105.57083333333333,
+ "participants_with_all_4_sites": 20,
+ "excluded_total": {
+  "n_excl_nonfinite": 0,
+  "n_excl_hr_range": 0,
+  "n_excl_flat": 0
+ },
+ "window_s": 8,
+ "fs_in": 100
+}

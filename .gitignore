@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+/data/
+*.npz
+*.pt
+*.ckpt
+results/checkpoints/
+.ipynb_checkpoints/
+scratch/
+docs/paper_text.txt
+*.log.tmp
+results/final_experiments/smoke/
+
+# local-only material, not for publication
+private/
+logs/
+docs/FINAL_REPOSITORY_AUDIT.md
+docs/EXPERIMENT_INVENTORY.md
+results/final_experiments/pre_run_sha256.json

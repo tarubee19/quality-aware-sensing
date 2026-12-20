@@ -1,0 +1,231 @@
+{
+ "folds": [
+  {
+   "fold": 0,
+   "test": [
+    "P3"
+   ],
+   "val": [
+    "P5",
+    "P8",
+    "P17"
+   ],
+   "train": [
+    "P1",
+    "P2",
+    "P4",
+    "P6",
+    "P7",
+    "P9",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P18",
+    "P19",
+    "P20"
+   ]
+  },
+  {
+   "fold": 1,
+   "test": [
+    "P2",
+    "P8",
+    "P12",
+    "P16",
+    "P19"
+   ],
+   "val": [
+    "P6",
+    "P7",
+    "P15"
+   ],
+   "train": [
+    "P1",
+    "P3",
+    "P4",
+    "P5",
+    "P9",
+    "P10",
+    "P11",
+    "P13",
+    "P14",
+    "P17",
+    "P18",
+    "P20"
+   ]
+  },
+  {
+   "fold": 2,
+   "test": [
+    "P5",
+    "P7",
+    "P9",
+    "P14",
+    "P15"
+   ],
+   "val": [
+    "P2",
+    "P6",
+    "P18"
+   ],
+   "train": [
+    "P1",
+    "P3",
+    "P4",
+    "P8",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P16",
+    "P17",
+    "P19",
+    "P20"
+   ]
+  },
+  {
+   "fold": 3,
+   "test": [
+    "P6",
+    "P10",
+    "P18",
+    "P20"
+   ],
+   "val": [
+    "P1",
+    "P8",
+    "P15"
+   ],
+   "train": [
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P7",
+    "P9",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P16",
+    "P17",
+    "P19"
+   ]
+  },
+  {
+   "fold": 4,
+   "test": [
+    "P1",
+    "P4",
+    "P11",
+    "P13",
+    "P17"
+   ],
+   "val": [
+    "P3",
+    "P8",
+    "P10"
+   ],
+   "train": [
+    "P2",
+    "P5",
+    "P6",
+    "P7",
+    "P9",
+    "P12",
+    "P14",
+    "P15",
+    "P16",
+    "P18",
+    "P19",
+    "P20"
+   ]
+  }
+ ],
+ "cfg": {
+  "name": "fusion",
+  "data_config": "configs/data.yaml",
+  "seeds": [
+   0
+  ],
+  "n_folds": 5,
+  "n_val": 3,
+  "fold_seed": 0,
+  "train_stride": 6,
+  "val_stride": 6,
+  "test_stride": 2,
+  "epochs": 15,
+  "patience": 4,
+  "lr": 0.001,
+  "batch_size": 256,
+  "tau": 10.0,
+  "site_dropout": 0.15,
+  "loss": {
+   "a_site": 0.3,
+   "a_q": 0.2,
+   "a_unc": 0.1
+  },
+  "gbm": {
+   "max_iter": 200,
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 31,
+   "l2_regularization": 1.0
+  },
+  "inner_folds": 4,
+  "variants": {
+   "fixed_uniform": {
+    "gate": "uniform",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "qdirect": {
+    "gate": "qdirect",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "gate_emb": {
+    "gate": "emb",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "gate_quality": {
+    "gate": "quality",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "gate_emb_q": {
+    "gate": "emb+q",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "gate_q_motion": {
+    "gate": "q+motion",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "proposed": {
+    "gate": "emb+q+motion",
+    "fuse": "emb",
+    "uncertainty": "none"
+   },
+   "proposed_unc": {
+    "gate": "emb+q+motion",
+    "fuse": "emb",
+    "uncertainty": "decoupled"
+   }
+  },
+  "out_dir": "results/fusion"
+ },
+ "env": {
+  "torch": "2.11.0+cu128",
+  "cuda": true,
+  "numpy": "2.5.5",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "vram_gb": 6.44
+ },
+ "git": "no-commit"
+}

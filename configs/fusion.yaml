@@ -1,0 +1,28 @@
+name: fusion
+data_config: configs/data.yaml
+seeds: [0]
+n_folds: 5
+n_val: 3
+fold_seed: 0
+train_stride: 6       # 6 s between kept training windows (8 s windows => ~25% overlap); same for ALL methods
+val_stride: 6
+test_stride: 2
+epochs: 15
+patience: 4
+lr: 0.001
+batch_size: 256
+tau: 5.0                 # operational quality-label tolerance (bpm); sensitivity run in run_quality / ablation
+site_dropout: 0.15       # training-time probability of hiding each site (missing-sensor robustness)
+loss: {a_site: 0.3, a_q: 0.2, a_unc: 0.1}
+gbm: {max_iter: 200, learning_rate: 0.08, max_leaf_nodes: 31, l2_regularization: 1.0}
+inner_folds: 4
+variants:
+  fixed_uniform:      {gate: uniform,       fuse: emb,  uncertainty: none}
+  qdirect:            {gate: qdirect,       fuse: emb,  uncertainty: none}
+  gate_emb:           {gate: emb,           fuse: emb,  uncertainty: none}
+  gate_quality:       {gate: quality,       fuse: emb,  uncertainty: none}
+  gate_emb_q:         {gate: emb+q,         fuse: emb,  uncertainty: none}
+  gate_q_motion:      {gate: q+motion,      fuse: emb,  uncertainty: none}
+  proposed:           {gate: emb+q+motion,  fuse: emb,  uncertainty: none}
+  proposed_unc:       {gate: emb+q+motion,  fuse: emb,  uncertainty: decoupled}
+out_dir: results/fusion

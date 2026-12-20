@@ -1,0 +1,13 @@
+stratum,level,method,n_windows,n_participants,mae_earring,mae_method,mean_participant_improvement,ci_lo,ci_hi,n_participants_improved
+"motion_tercile(global, mean log10 power over sites)",low,fixed_uniform,63344,20,1.7965154647827148,1.6872224807739258,0.12624747,-0.14314878,0.38593554,15
+"motion_tercile(global, mean log10 power over sites)",low,gate_emb,63344,20,1.7965154647827148,1.5859695672988892,0.2870769,0.09845983,0.50295025,16
+"motion_tercile(global, mean log10 power over sites)",low,proposed,63344,20,1.7965154647827148,1.5387333631515503,0.32840112,0.15276323,0.51583534,16
+"motion_tercile(global, mean log10 power over sites)",low,proposed_unc,63344,20,1.7965154647827148,1.5583869218826294,0.21133623,0.016792916,0.45466787,10
+"motion_tercile(global, mean log10 power over sites)",mid,fixed_uniform,63344,20,1.9282704591751099,1.862373948097229,0.034480706,-0.3185588,0.31888655,12
+"motion_tercile(global, mean log10 power over sites)",mid,gate_emb,63344,20,1.9282704591751099,1.7260775566101074,0.23630968,0.07504573,0.41488373,14
+"motion_tercile(global, mean log10 power over sites)",mid,proposed,63344,20,1.9282704591751099,1.748811960220337,0.2521592,0.089435466,0.4356217,15
+"motion_tercile(global, mean log10 power over sites)",mid,proposed_unc,63344,20,1.9282704591751099,1.7763481140136719,0.19224304,0.032443132,0.40431786,12
+"motion_tercile(global, mean log10 power over sites)",high,fixed_uniform,63345,20,2.371816396713257,2.276820182800293,0.13908464,-0.06732834,0.3529428,12
+"motion_tercile(global, mean log10 power over sites)",high,gate_emb,63345,20,2.371816396713257,2.086179733276367,0.27194473,0.09073597,0.47723877,12
+"motion_tercile(global, mean log10 power over sites)",high,proposed,63345,20,2.371816396713257,2.241050958633423,0.17203993,0.018408138,0.34772268,11
+"motion_tercile(global, mean log10 power over sites)",high,proposed_unc,63345,20,2.371816396713257,2.180081367492676,0.19679633,0.014769681,0.41052735,9

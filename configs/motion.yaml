@@ -1,0 +1,12 @@
+name: motion
+data_config: configs/data.yaml
+n_folds: 5
+n_val: 3
+fold_seed: 0
+train_stride: 6
+val_stride: 6
+test_stride: 2
+tau: 5.0
+gbm: {max_iter: 200, learning_rate: 0.08, max_leaf_nodes: 31, l2_regularization: 1.0}
+n_boot: 300
+out_dir: results/motion

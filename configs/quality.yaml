@@ -1,0 +1,14 @@
+name: quality
+data_config: configs/data.yaml
+seed: 0
+n_folds: 5
+n_val: 3
+fold_seed: 0
+train_stride: 6       # 6 s between kept training windows (8 s windows => ~25% overlap); same for ALL methods
+val_stride: 6
+test_stride: 2
+taus: [2.5, 5.0, 10.0]     # bpm tolerance candidates for the operational quality label
+primary_tau: 5.0           # chosen a priori as the conventional HR-accuracy tolerance; sensitivity analysis over taus reported
+inner_folds: 4             # participant-grouped inner CV for out-of-fold quality scores on training participants
+gbm: {max_iter: 200, learning_rate: 0.08, max_leaf_nodes: 31, l2_regularization: 1.0}
+out_dir: results/quality

@@ -1,0 +1,13 @@
+A,B,scope,mean_diff,ci_lo,ci_hi,n_participants_A_better,n_participants
+gate_emb,earring,seed-averaged per-participant MAE,-0.1571603,-0.24360517,-0.082138,16,20
+gate_emb,earring,seed 0,-0.28457084,-0.4520622,-0.12739913,14,20
+gate_emb,earring,seed 1,-0.12144587,-0.2743556,0.023140367,13,20
+gate_emb,earring,seed 2,-0.06546412,-0.17159612,0.035804324,11,20
+proposed,earring,seed-averaged per-participant MAE,-0.18913586,-0.29744035,-0.094502315,15,20
+proposed,earring,seed 0,-0.26360863,-0.4344589,-0.10825246,15,20
+proposed,earring,seed 1,-0.19826761,-0.34314376,-0.0757027,14,20
+proposed,earring,seed 2,-0.10553131,-0.21466404,-0.018412352,12,20
+proposed,gate_emb,seed-averaged per-participant MAE,-0.031975556,-0.07431257,0.009463944,14,20
+proposed,gate_emb,seed 0,0.020962223,-0.06256159,0.085622765,7,20
+proposed,gate_emb,seed 1,-0.07682173,-0.15027156,-0.004901692,13,20
+proposed,gate_emb,seed 2,-0.04006719,-0.1011665,0.021058116,13,20

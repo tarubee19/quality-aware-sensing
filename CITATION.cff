@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below and also cite the Multisite-PPG dataset paper (arXiv:2605.17859)."
+title: "Does Multi-Site Fusion Help Wearable PPG Heart-Rate Estimation? An Independent Reproduction and Participant-Level Evaluation"
+type: software
+license: MIT
+repository-code: "https://github.com/tarubee19/quality-aware-sensing"
+authors:
+  - given-names: "Tarun"
+    family-names: "Achari"
+abstract: "Independent reproduction and extended evaluation of single-site and multi-site PPG heart-rate models on the Multisite-PPG dataset, including inconclusive and negative results. No new fusion method is claimed. Research use only; no clinical claims."

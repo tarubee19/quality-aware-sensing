@@ -1,0 +1,9 @@
+# Data / preprocessing configuration (single source of truth; paths are relative to repo root)
+raw_root: data/Multisite-PPG/ppg_windowed_data   # downloaded by python -m src.data.download
+cache_root: data/cache
+sites: [Earring, Ring, Watch, Necklace]
+fs_in: 100            # Hz, wearable PPG/accel (verified from file: ppg_fs)
+fs_model: 25          # Hz, model input rate (matches original paper, 200 samples / 8 s)
+window_s: 8
+hr_valid_range: [30, 210]   # same exclusion rule as the original supervised pipeline
+align_tolerance_ms: 500     # nearest-t0 matching across sites (original paper rule)

@@ -1,0 +1,13 @@
+{
+ "best_val_mae": 6.662869930267334,
+ "epochs_run": 6,
+ "train_seconds": 57.96702766418457,
+ "peak_gpu_mem_gb": 2.3788288,
+ "env": {
+  "torch": "2.11.0+cu128",
+  "cuda": true,
+  "numpy": "2.5.5",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "vram_gb": 6.44
+ }
+}
